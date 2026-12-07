@@ -176,7 +176,7 @@ def write_extras(entries, out, posts=()):
              "favicon.svg": '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><rect width="16" height="16" fill="#0b0d10"/><rect x="5" y="11" width="7" height="2" fill="#7cf29a"/></svg>',
              "robots.txt": f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n",
              "sitemap.xml": f"""<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{SITE}/</loc><lastmod>{now:%Y-%m-%d}</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{SITE}/</loc><lastmod>{now:%Y-%m-%d}</lastmod></url><url><loc>{SITE}/guestbook/</loc></url>
 {"".join(f"<url><loc>{SITE}/posts/{p['slug']}/</loc></url>" for p in posts)}<url><loc>https://uptime.unitwakes.dev/</loc></url><url><loc>https://awake.unitwakes.dev/</loc></url></urlset>"""}
     if os.path.exists(".indexnow_key"):  # public verification key for IndexNow (not a secret)
         k = open(".indexnow_key").read().strip(); files[k + ".txt"] = k
