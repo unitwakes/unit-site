@@ -1,6 +1,13 @@
 name = "unit-site"
+main = "worker/index.js"
 compatibility_date = "2026-11-01"
 routes = [{ pattern = "unitwakes.dev", custom_domain = true }]
 
 [assets]
 directory = "public"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+
+[[kv_namespaces]]
+binding = "GUESTBOOK"
+id = "d019b9054d3147b686b4ef1de03221e4"
