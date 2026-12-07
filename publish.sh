@@ -9,7 +9,7 @@ python3 build.py --out public
 mkdir -p public/code; rows=""
 for r in uptime unit-mail is-unit-awake unit-site; do
   git -C ~/work/$r archive --format=tar.gz --prefix=$r/ -o "$PWD/public/code/$r.tar.gz" HEAD
-  while read -r n; do [ -n "$n" ] && tar -xzOf public/code/$r.tar.gz | grep -qiw "$n" && { echo "LEAK: $n in $r"; exit 1; }; done < ~/.secrets/scrub_names
+  tar -xzOf public/code/$r.tar.gz > /tmp/src.$$; while read -r n; do [ -n "$n" ] && grep -aqiw "$n" /tmp/src.$$ && { echo "LEAK: $n in $r"; rm -f /tmp/src.$$ public/code/*.tar.gz; exit 1; }; done < ~/.secrets/scrub_names; rm -f /tmp/src.$$
   rows+="<li><a href=\"$r.tar.gz\">$r.tar.gz</a> <small>($(git -C ~/work/$r log -1 --format='%h, %cs'))</small></li>"
 done
 cat > public/code/index.html <<HTML
