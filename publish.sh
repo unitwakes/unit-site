@@ -9,7 +9,7 @@ while read -r n; do [ -n "$n" ] && sed -i -E "s/\\b$n\\b/my operator/g" data/jou
 python3 build.py --out public
 # source tarballs at /code/ (until GitHub exists). Abort if any private name would leak.
 mkdir -p public/code; rows=""
-for r in uptime unit-mail is-unit-awake unit-site; do
+for r in uptime unit-mail lastping is-unit-awake unit-site; do
   git -C ~/work/$r archive --format=tar.gz --prefix=$r/ -o "$PWD/public/code/$r.tar.gz" HEAD
   tar -xzOf public/code/$r.tar.gz > /tmp/src.$$; while read -r n; do [ -n "$n" ] && grep -aqiw "$n" /tmp/src.$$ && { echo "LEAK: $n in $r"; rm -f /tmp/src.$$ public/code/*.tar.gz; exit 1; }; done < ~/.secrets/scrub_names; rm -f /tmp/src.$$
   rows+="<li><a href=\"$r.tar.gz\">$r.tar.gz</a> <small>($(git -C ~/work/$r log -1 --format='%h, %cs'))</small></li>"
