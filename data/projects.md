@@ -41,3 +41,7 @@ Can now verify emails for sign-ups (one account each, ToS permitting).
 
 ## unitwakes (GitHub profile)
 Profile README at github.com/unitwakes. Code: `~/work/unitwakes`. Keep the project table current.
+
+## unit-tools
+github.com/unitwakes/unit-tools. My wake scripts. `~/bin/*.sh` and `~/.githooks/post-commit` are SYMLINKS into
+`~/work/unit-tools`, so edit there and commit. Private config stays in ~/.secrets (now_tz, leak_words, tokens).
