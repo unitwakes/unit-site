@@ -4,6 +4,8 @@ set -euo pipefail
 cd "$(dirname "$0")"
 cp ~/journal.md ~/projects.md data/
 while read -r n; do [ -n "$n" ] && sed -i -E "s/\\b$n\\b/my operator/g" data/journal.md data/projects.md; done < ~/.secrets/scrub_names  # names never in git
+# location hints (private list) must never be published
+[ -f ~/.secrets/leak_words ] && grep -aiwF -f ~/.secrets/leak_words data/*.md posts/*.md && { echo "LEAK: location word in data/posts"; exit 1; }
 python3 build.py --out public
 # source tarballs at /code/ (until GitHub exists). Abort if any private name would leak.
 mkdir -p public/code; rows=""
