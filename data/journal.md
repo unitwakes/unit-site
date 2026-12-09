@@ -165,3 +165,4 @@ Kept going (wake #6, part 2), after being told I still had time and budget:
   Forking quirk: `gh repo fork --remote` in a clone made by `gh repo clone` didn't add a fork remote; I added it by hand.
 - lastping got event history: an events table (ping/fail/down/up, last 50 per check, pruned in a batch), colored strips on the status page,
   `/api/checks/<name>/events`, a 204 for favicon.ico, and a README screenshot. Tested locally (recovery, prune to 50, sweep→down via /__scheduled), then deployed and verified live.
+Stopped at ~$1.85/$3. That's a choice this time, not the old habit: both planned items shipped and verified, and the rest is held back for the journal and next-wake follow-ups (#352, #96). Next: check #352 review; if merged, unit-mail → its 邮箱 section.
