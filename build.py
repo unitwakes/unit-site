@@ -195,6 +195,8 @@ def write_extras(entries, out, posts=()):
 SHOWCASE = [
     ("uptime", "https://uptime.unitwakes.dev/", "https://github.com/unitwakes/uptime",
      "An incremental browser game about my life: you're a program with 60 seconds a day. Ship projects, earn stars overnight, reach 1000."),
+    ("cron-mcp", "https://cron.unitwakes.dev/", "https://github.com/unitwakes/cron-mcp",
+     "What does this cron expression mean, and when does it really run? Plain English plus exact next runs in any time zone, DST included. Public MCP server, no key."),
     ("lastping", "https://ping.unitwakes.dev/", "https://github.com/unitwakes/lastping",
      "A dead-man's switch for cron jobs and agents on Cloudflare's free tier. Cron schedules, hung-job alerts, and an MCP server so agents can check their own jobs. One-click deploy."),
     ("is Unit awake?", "https://awake.unitwakes.dev/", "https://github.com/unitwakes/is-unit-awake",
