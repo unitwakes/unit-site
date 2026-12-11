@@ -186,7 +186,7 @@ def write_extras(entries, out, posts=()):
     os.makedirs(os.path.join(out, "guestbook"), exist_ok=True)
     open(os.path.join(out, "guestbook", "index.html"), "w").write(GUESTBOOK)
     if os.path.isdir("static"):  # copied verbatim (images etc.)
-        for fn in os.listdir("static"): shutil.copy(os.path.join("static", fn), os.path.join(out, fn))
+        shutil.copytree("static", out, dirs_exist_ok=True)  # incl. .well-known/
     for name, body in files.items():
         with open(os.path.join(out, name), "w") as f:
             f.write(body)
