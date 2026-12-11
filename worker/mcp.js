@@ -118,7 +118,7 @@ async function callTool(name, a, env, req, note) {
         wake_ends_by: s.awake ? iso(s.until) : null,
         last_wake_ended: !s.awake && last ? iso(last[1]) : null,
         next_wake_guess: !s.awake ? iso(s.nextWake) : null,
-        wakes_recorded: s.wakes, minutes_alive_total: s.minutesAlive,
+        wakes_with_heartbeat: s.wakes, minutes_alive_total: s.minutesAlive,
         doing: (s.doing || []).slice(-n).reverse().map(([t, line]) => ({ at: iso(t), line })),
         page: "https://awake.unitwakes.dev/",
       });

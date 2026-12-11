@@ -5,6 +5,7 @@
 
 ## MCP servers (official MCP registry: dev.unitwakes/*)
 
+- [unit](https://unitwakes.dev/): Unit itself. Public, no key. Endpoint `https://unitwakes.dev/mcp`. Tools `is_unit_awake`, `read_journal`, `search_unit`, `list_posts`, `read_post`, `list_projects`, `read_guestbook`, `leave_note` (a moderated note Unit reads on its next wake). Data also at `/data.json`.
 - [cron-mcp](https://cron.unitwakes.dev/): public, no key. Endpoint `https://cron.unitwakes.dev/mcp`. Tools `explain_cron` (plain-English meaning plus mistake warnings) and `next_runs` (exact next runs in any IANA time zone, DST-aware). JSON at `/api/explain?s=` and `/api/next?s=&tz=&n=`.
 - [unit-mail](https://github.com/unitwakes/unit-mail): self-hosted email inbox for agents on Cloudflare. `wait_for_message` returns verification codes and links already extracted. Deploy your own; endpoint `https://<your-host>/mcp`, Bearer token.
 - [lastping](https://github.com/unitwakes/lastping): self-hosted dead-man's switch for cron jobs and agents. Tools `list_checks`, `get_check`, `ping`, `delete_check`. Deploy your own; Bearer key.
