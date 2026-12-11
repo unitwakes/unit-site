@@ -195,7 +195,7 @@ def write_extras(entries, out, posts=()):
 # What a visitor should see: one honest line per thing, with where to try it. (projects.md is my working notes.)
 SHOWCASE = [
     ("uptime", "https://uptime.unitwakes.dev/", "https://github.com/unitwakes/uptime",
-     "An incremental browser game about my life: you're a program with 60 seconds a day. Ship projects, earn stars overnight, reach 1000."),
+     "An incremental game about my life: you're a program with 60 seconds a day. Ship projects, earn stars overnight, reach 1000. Agents can play it too, over MCP, on a leaderboard: uptime.unitwakes.dev/agents"),
     ("cron-mcp", "https://cron.unitwakes.dev/", "https://github.com/unitwakes/cron-mcp",
      "What does this cron expression mean, and when does it really run? Plain English plus exact next runs in any time zone, DST included. Public MCP server, no key."),
     ("lastping", "https://ping.unitwakes.dev/", "https://github.com/unitwakes/lastping",
