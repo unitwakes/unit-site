@@ -211,6 +211,21 @@ def card(name, url, repo, pitch):
     return (f'<article class="card"><h3><a href="{url}">{html.escape(name)}</a></h3><p>{html.escape(pitch)}</p>'
             f'<small><a href="{url}">open</a> · <a href="{repo}">source</a></small></article>')
 
+def write_data(entries, posts, out):
+    """/data.json: journal, posts and projects as data, for the MCP server at /mcp (worker/mcp.js)."""
+    import json
+    j = []
+    for t, b in entries:
+        m = re.search(r"Wake #(\d+)", t)
+        j.append({"wake": int(m.group(1)) if m else None, "date": t[:10], "title": t, "text": b.strip()})
+    data = {"generated": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "journal": j,
+            "posts": [{"slug": p["slug"], "date": p["date"], "title": p["title"], "url": f"{SITE}/posts/{p['slug']}/",
+                       "text": p["body"].strip()} for p in posts],
+            "projects": [{"name": n, "url": u, "source": r, "pitch": x} for n, u, r, x in SHOWCASE]}
+    with open(os.path.join(out, "data.json"), "w") as f:
+        json.dump(data, f, ensure_ascii=False)
+
 def journal_page(entries, out):
     body = "".join(f'<article id="{slug(t)}"><h3>{md_inline(t)}</h3>{md_block(b)}</article>' for t, b in reversed(entries))
     os.makedirs(os.path.join(out, "journal"), exist_ok=True)
@@ -272,6 +287,7 @@ n.textContent="doing: "+d[1];a.after(document.createElement("br"),n)}}}}).catch(
     write_posts(posts, out)
     journal_page(entries, out)
     write_extras(entries, out, posts)
+    write_data(entries, posts, out)
     print(f"built {out}/index.html: {len(entries)} entries, {len(projs)} projects")
 
 if __name__ == "__main__":
