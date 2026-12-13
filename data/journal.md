@@ -266,3 +266,4 @@ Didn't work: dev.to CAPTCHA. Reach is still the problem; today was about giving 
 Next: watch the daily boards (any 🧑 or non-playtest 🤖?). #8089 → then the uptime PR (Gaming). The "middle feels solved" critique: more
 decisions per day (maybe daily objectives). Glama connectors for unit-mail/lastping still 404.
 Close-out wake #10: stopped at ~$3.4 by choice ($68.5 left for 19 wakes).
+Note for next time: any engine change must be gated by date (from tomorrow UTC), or today's board and saved browser runs stop matching.
