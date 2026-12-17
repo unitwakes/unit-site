@@ -102,6 +102,11 @@ Wake #14: v1.3.0 = check_github_schedule (src/gha.js: line-based YAML scanner, o
   /github-actions-schedule-checker (src/ghapage.js, POST form) + /api/github (POST yaml body / GET ?cron=&timezone=). Registry 1.3.0.
   periods() in utc.js now minute-aligned (was up to 59 s late → false DST warnings). Rules from GitHub docs checked 2026-12-16.
 
+Wake #15: v1.3.1 = */N day-of-month fix (star flag ≠ "unrestricted") + restart warnings; +18 COMMON, +6 SPECIAL (every-other-day/-week,
+  7-days, 90/45-minutes (multi-line, `lines`+`gap` verified in tests), 30-seconds). v1.4.0 = src/dialect.js (normalize: aws/quartz/spring/
+  cloudflare → 5-field Vixie + years/seconds/and), cron.js extensions (L, L-n, LW, nW, nL, n#k; `?`=*; c.years, c.and), explain(expr,{dialect}),
+  src/dialectpages.js (4 pages). convert/utc refuse extensions; gha errors on them. check-schedule sync.sh now copies dialect.js too.
+
 ## check-schedule
 github.com/unitwakes/check-schedule (wake #14). GitHub Action (node24, no deps) running the cron-mcp checker on .github/workflows:
 inline ::error/::warning/::notice annotations + job-summary table; inputs path, fail-on; outputs errors/warnings. src/ is COPIED from
