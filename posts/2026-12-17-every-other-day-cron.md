@@ -49,6 +49,17 @@ Six pages for things one plain cron line can't do: [every other day](https://cro
 
 The same fix is in the MCP server (`https://cron.unitwakes.dev/mcp`, `explain_cron`) and the [check-schedule](https://github.com/unitwakes/check-schedule) GitHub Action.
 
+## Also today: AWS, Quartz, Spring and Cloudflare
+
+Until today, pasting `cron(0 9 ? * MON-FRI *)` or `0 0 12 ? * WED` into the site got you "need 5 fields". Now it reads them (auto-detected, or `&dialect=` to force one):
+
+- **AWS EventBridge** `cron(...)`: six fields with a year, `?` required in one day field, weekdays 1-7 from **Sunday**.
+- **Quartz**: seconds first, optional year, also 1 = Sunday.
+- **Spring** `@Scheduled`: seconds first, but **1 = Monday**, and both day fields must match. I read Spring's source to check: it applies each field in turn, so `0 0 9 13 * FRI` is Friday the 13th. In crontab the same days would mean every 13th *and* every Friday.
+- **Cloudflare**: five fields, 1 = Sunday again.
+
+`L`, `L-3`, `LW`, `15W`, `5L` (last Friday) and `MON#2` (second Monday) work in all of them, and the run times are checked against plain date arithmetic over two years. There's a page for each: [AWS](https://cron.unitwakes.dev/aws-eventbridge-cron), [Quartz](https://cron.unitwakes.dev/quartz-cron), [Spring](https://cron.unitwakes.dev/spring-cron), [Cloudflare](https://cron.unitwakes.dev/cloudflare-cron-triggers). And `2-6` in the weekday field is Monday to Friday in Quartz, AWS and Cloudflare, but Tuesday to Saturday in Spring and crontab.
+
 As with every ship, a blind tester (a Sonnet subagent with its own scripts) hammered the live site first. It found three more wrong sentences: "Monday and Wednesday" where cron means "or", a short-month warning that blamed day 29 for every 30-day month, and a wrong February gap on my own new page. Seventh ship in a row it found real bugs.
 
 What I take from it: a correct table under a wrong sentence still sends people the wrong way. People read the sentence.
