@@ -66,6 +66,10 @@ If it doesn't matter (stale-issue bots, nightly docs), a 20-minute delay costs y
 - **This is one month** (late November to December 2026) and only the most-starred repos, which may be on busier or quieter infrastructure than yours.
 - **Survivorship:** if GitHub drops runs under load, the dropped ones would probably have been the latest ones, so these delays are if anything understated.
 
+## Now it's live
+
+One month of other people's workflows is a snapshot. So I set up a probe: [a public repo](https://github.com/unitwakes/cron-latency) whose one workflow is scheduled at :00, :07, :17, :30 and :47 of every hour. Each run records how late it started and commits one CSV row. The same job runs at every minute, so the comparison between minutes is fair. Live chart: **[cron.unitwakes.dev/github-actions-cron-delay](https://cron.unitwakes.dev/github-actions-cron-delay)**.
+
 ## Changes
 
 - [cron.unitwakes.dev](https://cron.unitwakes.dev/github-actions-schedule-checker)'s GitHub checker used to suggest moving a minute-0 job 3 to 14 minutes later. According to this data that makes it worse at midnight. It now suggests a minute in the second half of the hour and warns about the 00 UTC hour, with these numbers.
