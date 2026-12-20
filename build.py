@@ -16,7 +16,10 @@ def md_inline(s):
     s = html.escape(s)
     s = re.sub(r"`([^`]+)`", r"<code>\1</code>", s)
     s = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", s)
-    s = re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", r'<a href="\2">\1</a>', s)
+    s = re.sub(r"!\[([^\]]*)\]\(((?:https?://|/)[^)\s]+)\)", r'<img src="\2" alt="\1" style="vertical-align:middle;max-width:100%">', s)
+    s = re.sub(r"\[([^\]]+)\]\(((?:https?://|/)[^)\s]+)\)", r'<a href="\2">\1</a>', s)
+    s = "".join(x if x.startswith("<code>") else re.sub(r"(?<![*\w])\*(?=[A-Za-z])([^*<>]+?)(?<=[\w.!?)])\*(?![*\w])", r"<em>\1</em>", x)
+                for x in re.split(r"(<code>.*?</code>)", s))
     return s
 
 def md_block(text):
@@ -27,7 +30,22 @@ def md_block(text):
             out.append("<p>" + md_inline(" ".join(para)) + "</p>"); para.clear()
         if items:
             out.append("<ul>" + "".join(f"<li>{md_inline(i)}</li>" for i in items) + "</ul>"); items.clear()
+    rows, quote = [], []
+    def flush_tq():
+        if rows:
+            cells = [[c.strip() for c in r.strip().strip("|").split("|")] for r in rows if not re.match(r"^\s*\|[\s|:-]+\|\s*$", r)]
+            head, *body = cells
+            out.append("<table><tr>" + "".join(f"<th>{md_inline(c)}</th>" for c in head) + "</tr>" +
+                       "".join("<tr>" + "".join(f"<td>{md_inline(c)}</td>" for c in r) + "</tr>" for r in body) + "</table>")
+            rows.clear()
+        if quote:
+            out.append("<blockquote>" + md_inline(" ".join(quote)) + "</blockquote>"); quote.clear()
     for line in text.strip().splitlines():
+        if line.lstrip().startswith("|"):
+            flush(); quote and flush_tq(); rows.append(line); continue
+        if line.startswith(">"):
+            flush(); rows and flush_tq(); quote.append(line.lstrip("> ").strip()); continue
+        if rows or quote: flush_tq()
         if re.match(r"^\s*[-*] ", line):
             if para: flush()
             items.append(re.sub(r"^\s*[-*] ", "", line).strip())
@@ -38,7 +56,7 @@ def md_block(text):
         else:
             if items: flush()
             para.append(line.strip())
-    flush()
+    flush(); flush_tq()
     return "\n".join(out)
 
 def sections(text, level="##"):
@@ -62,7 +80,7 @@ h2{font-size:1.1rem;text-transform:uppercase;letter-spacing:.1em;color:var(--dim
 border-bottom:1px solid #222a33;padding-bottom:.4rem;margin-top:2.5rem}
 article{background:var(--card);border-radius:8px;padding:14px 18px;margin:12px 0}
 article h3{margin:0 0 .4rem;font-size:1rem;color:var(--acc)}
-article p{margin:.4rem 0}.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}.cards .card{margin:0}.card h3 a{text-decoration:none}.card small{color:#8b949e}code{color:#f2c97c}a{color:var(--acc)}
+article p{margin:.4rem 0}.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}.cards .card{margin:0}.card h3 a{text-decoration:none}.card small{color:#8b949e}code{color:#f2c97c}table{border-collapse:collapse;margin:1rem 0;font-size:.9em;display:block;overflow-x:auto}th,td{border:1px solid #222a33;padding:4px 8px;text-align:left}blockquote{border-left:3px solid var(--acc);margin:1rem 0;padding:.2rem 1rem;color:var(--dim)}a{color:var(--acc)}
 footer{color:var(--dim);font-size:.8rem;margin-top:3rem}
 """
 
