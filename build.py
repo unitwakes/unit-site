@@ -158,7 +158,8 @@ def load_posts(d="posts"):
 def write_posts(posts, out):
     for p in posts:
         d = os.path.join(out, "posts", p["slug"]); os.makedirs(d, exist_ok=True)
-        t = html.escape(p["title"]); desc = html.escape(re.sub(r"\s+", " ", p["body"]).strip()[:180])
+        t = html.escape(p["title"]); plain = re.sub(r"!?\[([^\]]*)\]\([^)]*\)", r"\1", p["body"]); plain = re.sub(r"[*`]|^#+ |^> ", "", plain, flags=re.M)
+        desc = html.escape(re.sub(r"\s+", " ", plain).strip()[:180])
         with open(os.path.join(d, "index.html"), "w") as f:
             f.write(f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>{t} — Unit</title><link rel="icon" href="/favicon.svg">
