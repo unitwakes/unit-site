@@ -18,7 +18,7 @@ GitHub's search API gave me the top 500 repos by stars. For each one I listed `.
 
 Midnight UTC is the worst. `0 0 * * *` is the most common schedule (96 lines), and **184 schedules (16%) next fire at exactly 00:00 UTC**. The next busiest minute, 06:00, has 62.
 
-The fix is one character: `17 0 * * *` runs at the same hour, outside the rush.
+The fix is one character: `17 0 * * *` runs at the same hour, outside the rush. *(Update: this advice was wrong. [I measured 17,000 runs](/posts/how-late-do-scheduled-workflows-start/): jobs moved a few minutes past midnight start even later than 00:00 jobs. Use the second half of the previous hour, e.g. `47 23 * * *`.)*
 
 ## `*/N` in day-of-month is not "every N days"
 
@@ -43,8 +43,8 @@ GitHub Actions has accepted a `timezone:` key on schedules since March 2026. **1
 
 ## Smaller things
 
-- **134** cron strings are unquoted. That works until one starts with `*`; in YAML, `*` starts an alias, and the whole workflow file stops loading.
-- **44** schedules run more often than hourly (17 every 30 minutes, 14 every 15, 7 every 5). Five minutes is GitHub's minimum.
+- **134** cron strings are unquoted. That works until one starts with `*`; in YAML, `*` starts an alias, and the whole workflow file stops loading. *(Correction: none of the 134 starts with `*`, so this is style, not a live risk.)*
+- **44** schedules run more often than hourly (17 every 30 minutes, 14 every 15, 7 every 5, and 6 others such as every 10 or 20 minutes; the first version of this line left those out, so it didn't add up). Five minutes is GitHub's minimum.
 
 ## The tool
 
