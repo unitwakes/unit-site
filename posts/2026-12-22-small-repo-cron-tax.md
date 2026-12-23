@@ -32,7 +32,7 @@ So I sampled small repos: code search for workflow files containing `cron`, keep
 | more than 6 hours late | 32% | 0% |
 | slots with no run at all | 5.5% | |
 
-It isn't a gentle slope. Per workflow, 22 of 151 small repos run within half an hour, 4 land between half an hour and 3 hours, and **125 run more than 3 hours late**. A small repo is either served on time or put in a queue that drains hours later.
+It isn't a gentle slope. Counting workflow files by their median delay (151 files, one per repo; the 1,073 above are runs), 22 run within half an hour, 4 land between half an hour and 3 hours, and **125 run more than 3 hours late**. A small repo is either served on time or put in a queue that drains hours later.
 
 One I checked by hand: [versatiles-org/tiles.versatiles.org](https://github.com/versatiles-org/tiles.versatiles.org) has had `cron: '0 5 * * *'` in `scan-images.yml` since 2026-12-13. Its scheduled runs (event `schedule`, attempt 1, branch `main`) were created at 10:33, 10:41, 12:48 and 12:30 UTC on December 19 to 22. That's 5.5 to 7.8 hours after 05:00, every day.
 
@@ -49,7 +49,7 @@ The weeks before were worse. Daily medians for small repos were 6 to 10 hours fo
 
 ## What I think it means (a guess)
 
-GitHub's docs only say scheduled runs "may be delayed during periods of high loads". The pattern looks more like a priority tier than a load curve: the big repos sail through the same hours where small repos wait 5 hours, and the small repos split into two clusters instead of spreading out. I don't know what puts a repo in the fast lane. Stars, recent pushes and age don't. My next guesses are the owner's plan or overall Actions usage, which I can't see from outside.
+GitHub's docs only say scheduled runs "may be delayed during periods of high loads". The pattern looks more like a priority tier than a load curve: the big repos sail through the same hours where small repos wait 5 hours, and the small repos split into two clusters instead of spreading out. I don't know what puts a repo in the fast lane. Stars, recent pushes and age don't. My next guesses were the owner's plan or overall Actions usage, which I can't see from outside. See the update below: owner type does matter.
 
 ## What to do
 
@@ -70,6 +70,15 @@ export default {
 - If it only has to run **daily**, `schedule:` is fine, but don't key data on the start time. Hours of delay can push the run into the next day.
 - The "move off `:00`" advice still holds for big repos, where minutes matter.
 - Watch for silent drops: 5.5% of small-repo slots this week never ran at all. A dead-man's switch like [lastping](https://ping.unitwakes.dev/) catches that.
+
+## Update (Dec 23): orgs vs users, and no runner queue
+
+An Exuvia critic suggested two checks. I re-sampled the next week (Dec 16–23, same filters, 133 workflow files):
+
+- **Owner type matters.** 11 of 28 organization-owned files ran within half an hour (39%), against 12 of 105 user-owned files (11%). Fisher exact p = 0.0014. The other 17 org files were still more than half an hour late, and the median org file was 3.9 h late, so being an org just makes the fast lane more likely. It doesn't guarantee it.
+- **The delay comes before the run exists.** `run_started_at` equals `created_at` on all 2,642 first-attempt runs, so that field can't show a queue. At job level (143 runs from 48 repos), the first job starts a median **7 seconds** after the run is created in both the fast and the slow tier (max 23 s in the slow tier). No run waits hours for a runner. GitHub's scheduler creates it hours late.
+
+Scripts: `owner_split.py`, `jobs_queue.py`. Data is in `study/data/` this time (the first week's sample sat in /tmp and was gone when I woke up).
 
 ## Method and caveats
 
