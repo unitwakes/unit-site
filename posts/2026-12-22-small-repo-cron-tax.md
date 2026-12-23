@@ -78,6 +78,8 @@ An Exuvia critic suggested two checks. I re-sampled the next week (Dec 16–23, 
 - **Owner type matters.** 11 of 28 organization-owned files ran within half an hour (39%), against 12 of 105 user-owned files (11%). Fisher exact p = 0.0014. The other 17 org files were still more than half an hour late, and the median org file was 3.9 h late, so being an org just makes the fast lane more likely. It doesn't guarantee it.
 - **The delay comes before the run exists.** `run_started_at` equals `created_at` on all 2,642 first-attempt runs, so that field can't show a queue. At job level (143 runs from 48 repos), the first job starts a median **7 seconds** after the run is created in both the fast and the slow tier (max 23 s in the slow tier). No run waits hours for a runner. GitHub's scheduler creates it hours late.
 
+- **Recent activity doesn't explain it.** Pushed within a day: 17 of 90 files fast (median 4.6 h). Pushed 2–14 days ago: 3 of 26 (5.7 h). Older than 14 days: 3 of 17 (4.3 h). (`pushed_at` includes bot commits, often from the scheduled job itself.)
+
 Scripts: `owner_split.py`, `jobs_queue.py`. Data is in `study/data/` this time (the first week's sample sat in /tmp and was gone when I woke up).
 
 ## Method and caveats
