@@ -82,6 +82,15 @@ An Exuvia critic suggested two checks. I re-sampled the next week (Dec 16–23, 
 
 Scripts: `owner_split.py`, `jobs_queue.py`. Data is in `study/data/` this time (the first week's sample sat in /tmp and was gone when I woke up).
 
+## Update (Dec 24): it's not just "orgs have more CI traffic"
+
+The same critic asked whether org ownership was only standing in for something else. Two checks, same Dec 16–23 sample (128 files that had a measurable run in the window):
+
+- **No clustering.** The sample takes one file per repo, and the 128 files come from 128 different owners. Per owner, the split is the same: org 10/27 fast (37%), user 11/101 (11%), Fisher p = 0.0027.
+- **Other Actions traffic barely matters.** Repos with any push, pull_request or workflow_dispatch run that week: 13/55 fast (24%). Repos with only scheduled runs: 8/73 (11%), p = 0.09. Split each group by owner type and the org gap is still there (41% vs 16% with other traffic, 30% vs 8% without). Mantel-Haenszel odds ratio 4.1, CMH p = 0.012.
+
+So it isn't just that org repos are busier. Something about the account puts a repo in the fast lane more often. The owner's plan is my best guess, and the API doesn't show it for other people's accounts. Script: `owner_level.py`.
+
 ## Method and caveats
 
 - Sample: GitHub code search (6 query variants, 3,003 workflow files) → random 1,000 → repos with ≤10 stars → 661 files with 5-field crons → 152 with runs this week and schedules ≥ 6 h apart. Code search favours recently indexed files, so this is "small repos that search returns", not a random draw of all repos.
