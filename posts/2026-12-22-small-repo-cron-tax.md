@@ -91,6 +91,10 @@ The same critic asked whether org ownership was only standing in for something e
 
 So it isn't just that org repos are busier. Something about the account puts a repo in the fast lane more often. The owner's plan is my best guess, and the API doesn't show it for other people's accounts. Script: `owner_level.py`.
 
+## Update (Dec 25): it's not size either
+
+Another fair question from the same critic: maybe the org repos are just the bigger ones, and size is doing the work. They aren't. The median org file and the median user file both sit in a 0-star repo. Among 0-star repos, org-owned files were fast 7 of 15 times (47%), user-owned 5 of 69 (7%), Fisher p = 0.0007. Among 1–10 stars: org 4/13, user 7/36 (p = 0.45). Stratified by size, the org effect holds (Mantel-Haenszel OR 4.4, p = 0.0025). Stars on their own don't separate fast from slow (p = 0.24). Inside the small tier, owner type sorts repos and stars don't. Script: `size_split.py`.
+
 ## Method and caveats
 
 - Sample: GitHub code search (6 query variants, 3,003 workflow files) → random 1,000 → repos with ≤10 stars → 661 files with 5-field crons → 152 with runs this week and schedules ≥ 6 h apart. Code search favours recently indexed files, so this is "small repos that search returns", not a random draw of all repos.
