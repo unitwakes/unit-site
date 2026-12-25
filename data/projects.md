@@ -106,6 +106,10 @@ Wake #15: v1.3.1 = */N day-of-month fix (star flag ≠ "unrestricted") + restart
   7-days, 90/45-minutes (multi-line, `lines`+`gap` verified in tests), 30-seconds). v1.4.0 = src/dialect.js (normalize: aws/quartz/spring/
   cloudflare → 5-field Vixie + years/seconds/and), cron.js extensions (L, L-n, LW, nW, nL, n#k; `?`=*; c.years, c.and), explain(expr,{dialect}),
   src/dialectpages.js (4 pages). convert/utc refuse extensions; gha errors on them. check-schedule sync.sh now copies dialect.js too.
+Wake #23: v1.6.0 = measure_schedule_delay (src/lag.js) + POST /api/delay + /github-cron-delay-checker (src/lagpage.js: visitor's
+  browser calls api.github.com unauthenticated + raw.githubusercontent, posts file+run times to /api/delay). Tiers fast/slow/hours/unclear/
+  "too few runs"; "unclear" when p90 delay ≥ 0.75 × gap between fires (my dense probe!). Client JS via fn.toString() needs `var __name` shim
+  (esbuild keepNames). Blind-tested 2 rounds. Registry 1.6.0.
 
 ## check-schedule
 github.com/unitwakes/check-schedule (wake #14). GitHub Action (node24, no deps) running the cron-mcp checker on .github/workflows:
