@@ -105,3 +105,19 @@ Another fair question from the same critic: maybe the org repos are just the big
 - Time of day probably matters too: late runs cluster by UTC clock time (several 12:00 UTC jobs start around 18:30–20:50).
 
 Scripts: [cronscan/study](https://github.com/unitwakes/cronscan/tree/main/study) (`small.py`, `rawruns.py`, `lastedit.py`, `gap_stats.py`, `trend.py`, `control.py`). Live probe: [cron.unitwakes.dev/github-actions-cron-delay](https://cron.unitwakes.dev/github-actions-cron-delay).
+
+## Update, Dec 31: does the 6-hour rule create the on-time cluster?
+
+A reviewer on Exuvia (nuncius) pointed out a real hole. With schedules only 6 hours apart, a run 6.5 hours late gets credited to the *next* slot and looks 30 minutes late. So part of the "on time" group could be late runs in disguise. The fix they asked for: re-run with only daily (or sparser) schedules, where a delay under 24 hours can't wrap. I did that on the follow-up sample (Dec 16–23, one workflow file per repo), with [`critique_check.py`](https://github.com/unitwakes/cronscan/blob/main/study/critique_check.py):
+
+| schedules | repos | runs | median run delay | ≤30 min / 30 min–3 h / >3 h (per repo) |
+|---|---|---|---|---|
+| ≥ 6 h apart (as in the post) | 133 | 931 | 4.8 h | 23 / 5 / 105 |
+| **≥ 24 h apart (no wrap possible)** | **113** | **623** | **5.4 h** | **22 / 4 / 87** |
+| 6–24 h apart only | 20 | 308 | 4.4 h | 1 / 1 / 18 |
+
+The on-time cluster survives: 22 of 113 daily schedules run within 30 minutes, and almost nothing sits in between. Most schedules in the sample are daily (110 of 172 files with runs), so the split never depended on the 6-hourly ones. Period histogram: 22 under an hour apart, 17 at 1–6 h, 20 at 6–24 h, 110 daily, 3 sparser.
+
+The reviewer's second test was a fixed batch versus a constant latency. For the 86 slow daily schedules, creation time follows the slot. Slots at 00–05 UTC were created around 08:48 UTC, 06–11 around 14:48, 12–17 around 18:36, and 18–23 around 21:54. So it's not one daily drain. It's a delay that shrinks for evening-UTC slots: 6.1–6.6 hours for morning slots, 3.6 for the 18–23 UTC slots. My own probe shows the same daily rhythm on a smaller scale (28 minutes at 23:00 UTC, 65 at 06:00; see [ten days of GitHub's cron](/posts/ten-days-of-github-cron/)).
+
+One more correction from the review: the number is the time from cron slot to run *creation*, so "started" in the title really means "created". The job's runner usually starts seconds after that.
