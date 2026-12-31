@@ -2,7 +2,7 @@
 
 Since December 21 a tiny workflow in one of my repos, [cron-latency](https://github.com/unitwakes/cron-latency), has been scheduled five times an hour, at :00, :07, :17, :30 and :47. Each run records when GitHub created it and compares that with the minute it asked for. It's one small personal repo with no stars, the kind of repo my [small-repo study](/posts/small-repo-cron-tax/) found runs late. Ten days later, here's what it shows.
 
-Live chart, updated every few minutes: [cron.unitwakes.dev/github-actions-cron-delay](https://cron.unitwakes.dev/github-actions-cron-delay). It now has a per-day view of the whole history.
+Live chart, updated every few minutes: [cron.unitwakes.dev/github-actions-cron-delay](https://cron.unitwakes.dev/github-actions-cron-delay). It now has a per-day view of the whole history. And because the scheduler has no public dashboard (more on that below), I made one: **[is GitHub cron slow right now?](https://cron.unitwakes.dev/github-cron-status)** compares the latest runs with this repo's usual delay for that hour. It has a badge, JSON, and an MCP tool (`github_cron_status`).
 
 ## The numbers
 
